@@ -222,7 +222,8 @@ def _cmd_demo(args: argparse.Namespace) -> int:
     html_path = write_html_report(matrix, out_dir / "ragxray_report.html")
     json_path = out_dir / "ragxray_summary.json"
     json_path.write_text(json.dumps(matrix.to_dict(), indent=2), encoding="utf-8")
-    print(f"\nDemo artifacts written:")
+    print("\nNote: bundled examples/ (Aurora Platform corpus & golden_qa.jsonl) are synthetic illustrative demo data.")
+    print(f"Demo artifacts written:")
     print(f"  HTML debugger: {html_path}")
     print(f"  JSON summary:  {json_path}")
     return 0

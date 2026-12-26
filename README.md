@@ -55,7 +55,7 @@ Requires **Python 3.10+**.
 
 ## Quickstart
 
-Run the bundled mini technical knowledge base (**Aurora Platform**: 9 docs across `.md`, `.txt`, `.json`, `.py` + 18 golden Q&A pairs covering easy, multi-hop, boundary-split, vocab-mismatch, and missing-doc cases):
+Run the bundled synthetic/illustrative mini technical knowledge base (**Aurora Platform**: 9 fictional docs across `.md`, `.txt`, `.json`, `.py` + 18 synthetic golden Q&A pairs covering easy, multi-hop, boundary-split, vocab-mismatch, and missing-doc cases):
 
 ```bash
 ragxray demo --output ragxray_demo_out
