@@ -1,0 +1,18 @@
+AURORA API RATE LIMITING SPECIFICATION (v2.3)
+
+All API endpoints enforce distributed token-bucket rate limiting backed by Redis Lua scripts to guarantee atomic refill and consumption across gateway pods.
+
+Tier Quotas:
+- Free tier: 60 requests per minute, burst capacity 20 requests.
+- Pro tier: 600 requests per minute, burst capacity 120 requests.
+- Enterprise tier: 6000 requests per minute, burst capacity 1000 requests.
+
+Response Headers:
+Every response (both allowed and throttled) includes:
+  X-RateLimit-Limit: sustained quota per minute
+  X-RateLimit-Remaining: tokens left in the bucket
+  X-RateLimit-Reset: Unix epoch seconds until full refill
+
+When a bucket reaches zero, the gateway returns HTTP 429 Too Many Requests along with a Retry-After header expressed in integer seconds. Clients that ignore Retry-After for more than 5 minutes are temporarily tarpitted for 15 seconds at the Envoy edge layer.
+
+Idempotency keys are exempt from double-charging when replaying identical payloads within 24 hours.

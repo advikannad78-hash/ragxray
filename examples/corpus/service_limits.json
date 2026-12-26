@@ -1,0 +1,25 @@
+{
+  "title": "Aurora Platform Hard Service Limits",
+  "version": "2025.4",
+  "payload": {
+    "max_request_body_mb": 10,
+    "max_webhook_payload_kb": 512,
+    "max_batch_events": 1000
+  },
+  "timeouts_ms": {
+    "edge_idle_timeout": 60000,
+    "gateway_upstream_timeout": 15000,
+    "webhook_delivery_timeout": 8000,
+    "postgres_statement_timeout": 5000
+  },
+  "quotas": {
+    "max_api_keys_per_tenant": 25,
+    "max_webhooks_per_tenant": 50,
+    "max_concurrent_sse_streams": 200
+  },
+  "retention_days": {
+    "clickhouse_raw_telemetry": 90,
+    "audit_logs_worm": 365,
+    "webhook_delivery_attempts": 14
+  }
+}
